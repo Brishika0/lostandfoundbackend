@@ -236,7 +236,7 @@ export const CreateCollege = async (
         website: parsedContactInfo?.website || "",
       },
       metadata: parsedMetadata,
-      createdBy: "650000000000000000000000",
+      createdBy: "0000000000000000000000001",
       isActive: true,
     });
 
@@ -415,7 +415,10 @@ export const UpdateCollege = async (
       }
     }
 
-    college.updatedBy = new mongoose.Types.ObjectId("650000000000000000000000");
+    college.updatedBy = new mongoose.Types.ObjectId(
+      "0000000000000000000000001",
+    );
+
     await college.save();
 
     // Return updated college
@@ -482,7 +485,7 @@ export const UpdateCollegeStatus = async (
       id,
       {
         $set: { isActive },
-        updatedBy: new mongoose.Types.ObjectId("650000000000000000000000"),
+        updatedBy: new mongoose.Types.ObjectId("0000000000000000000000001"),
       },
       { new: true },
     )
@@ -648,7 +651,9 @@ export const AddCollegeAdmin = async (
 
     // STEP 1: Add user to college's adminIds
     college.adminIds.push(new mongoose.Types.ObjectId(adminId));
-    college.updatedBy = new mongoose.Types.ObjectId("650000000000000000000000");
+    college.updatedBy = new mongoose.Types.ObjectId(
+      "0000000000000000000000001",
+    );
     await college.save();
 
     // STEP 2: Update user's role to college_admin
@@ -741,7 +746,9 @@ export const RemoveCollegeAdmin = async (
     college.adminIds = college.adminIds.filter(
       (id) => id.toString() !== adminId,
     );
-    college.updatedBy = new mongoose.Types.ObjectId("650000000000000000000000");
+    college.updatedBy = new mongoose.Types.ObjectId(
+      "0000000000000000000000001",
+    );
     await college.save();
 
     // STEP 2: Change user's role back to student

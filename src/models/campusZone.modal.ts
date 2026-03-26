@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document, Model } from "mongoose";
+import mongoose, { Schema, Document, Model, Types } from "mongoose";
 
 export interface IZone extends Document {
   collegeId: mongoose.Types.ObjectId;
@@ -33,8 +33,8 @@ export interface IZone extends Document {
   tags: string[];
   parentZoneId?: mongoose.Types.ObjectId; // For hierarchical zones (e.g., Building -> Floor -> Room)
   metadata?: Map<string, any>;
-  createdBy: mongoose.Types.ObjectId;
-  updatedBy?: mongoose.Types.ObjectId;
+  // createdBy?: Types.ObjectId;
+  updatedBy?: Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -142,11 +142,11 @@ const zoneSchema = new Schema<IZone, IZoneModel, IZoneMethods>(
       type: Map,
       of: Schema.Types.Mixed,
     },
-    createdBy: {
-      type: Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
+    // createdBy: {
+    //   type: Schema.Types.ObjectId,
+    //   ref: "User",
+    //   required: true,
+    // },
     updatedBy: {
       type: Schema.Types.ObjectId,
       ref: "User",

@@ -15,6 +15,7 @@ import collegeRoutes from "./routes/colleges.routes";
 import usersRoute from "./routes/user.routes";
 import commentRoutes from "./routes/comment.routes";
 import lostItemRoutes from "./routes/lostItem.routes";
+import zoneRoutes from "./routes/zone.routes";
 
 const app = express();
 app.use(express.json());
@@ -50,6 +51,7 @@ app.use("/api/colleges", collegeRoutes);
 app.use("/api/users", usersRoute);
 app.use("/api/lost-items", lostItemRoutes);
 app.use("/api", commentRoutes);
+app.use("/api/zones", zoneRoutes);
 
 // Test Route
 app.get("/", (req: Request, res: Response) => {
