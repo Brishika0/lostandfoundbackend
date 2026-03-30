@@ -179,9 +179,8 @@ export const createLostItem = async (
   }
 };
 
-// READ
 export const getLostItems = async (
-  req: Request,
+  req: AuthRequest,
   res: Response,
 ): Promise<void> => {
   try {
@@ -199,19 +198,19 @@ export const getLostItems = async (
       latitude,
       longitude,
       maxDistance = 5000,
+      isActive,
+      isVerified,
+      showFlagged = false, // Add option to show flagged items
     } = req.query;
 
-    // Base query - only active and non-flagged items
-    const query: any = {
-      isActive: true,
-      isFlagged: false,
-    };
+    // Base query - start with an empty object
+    const query: any = {};
 
     // Filter by college (required for security)
     if (collegeId) {
       query.collegeId = new mongoose.Types.ObjectId(collegeId as string);
     } else {
-      // If no college specified, return empty (or you could return public items)
+      // If no college specified, return empty
       res.status(200).json({
         success: true,
         data: [],
@@ -225,7 +224,35 @@ export const getLostItems = async (
       return;
     }
 
-    // Apply filters
+    // Apply isActive filter (only if provided)
+    if (isActive !== undefined) {
+      // Convert string to boolean
+      query.isActive = isActive;
+    }
+
+    // Apply isFlagged filter (hide flagged by default)
+    if (showFlagged) {
+      // If explicitly asked to show flagged, don't filter by isFlagged
+      // or you could show only flagged items
+      if (showFlagged === "only") {
+        query.isFlagged = true;
+      }
+      // Otherwise show all (both flagged and non-flagged)
+    } else {
+      // Default: hide flagged items
+      query.isFlagged = false;
+    }
+
+    const user = req.user?.role === "student";
+
+    // Apply isVerified filter (only if provided)
+    if (isVerified !== undefined) {
+      // Convert string to boolean
+      query.isVerified = isVerified;
+    }
+    // If isVerified not provided, don't filter by it (show both verified and unverified)
+
+    // Apply other filters
     if (status) query.status = status;
     if (category) query.category = category;
     if (zoneId) query.zoneId = new mongoose.Types.ObjectId(zoneId as string);

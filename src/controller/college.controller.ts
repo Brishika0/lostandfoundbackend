@@ -7,7 +7,7 @@ import multer from "multer";
 import { AuthRequest } from "../types/middlewareTypes";
 import User from "../models/user.model";
 import LostItem from "../models/lostItem.modal";
-import Chat from "../models/chat.modal";
+import Chat from "../models/conversation.modal";
 
 // GET ALL COLLEGES
 export const GetColleges = async (

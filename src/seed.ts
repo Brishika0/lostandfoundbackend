@@ -18,7 +18,7 @@ import User from "./models/user.model";
 import Comment from "./models/comment.model";
 import Zone from "./models/campusZone.modal";
 import LostItem from "./models/lostItem.modal";
-import Chat from "./models/chat.modal";
+import Chat from "./models/conversation.modal";
 import Dispute from "./models/dispute.modal";
 import Analytics from "./models/analytics.modal";
 import NotificationModel from "./models/notification.modal";

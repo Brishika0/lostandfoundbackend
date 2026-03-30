@@ -318,6 +318,7 @@ const lostItemSchema = new Schema<ILostItem, ILostItemModel, ILostItemMethods>(
       required: [true, "Location description is required"],
       trim: true,
     },
+
     specificLocation: {
       building: String,
       floor: Number,
