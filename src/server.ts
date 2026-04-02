@@ -19,6 +19,9 @@ import zoneRoutes from "./routes/zone.routes";
 import conversationRoutes from "./routes/conversation.routes";
 import webhookRoutes from "./routes/webhook.routes";
 
+import notifications from "./routes/notification.routes";
+import disputes from "./routes/dispute.routes";
+
 const app = express();
 app.use(express.json());
 
@@ -27,7 +30,7 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:5173"],
+    origin: ["http://localhost:5173", "http://localhost:5174"],
     credentials: true,
   }),
 );
@@ -56,6 +59,14 @@ app.use("/api", commentRoutes);
 app.use("/api/zones", zoneRoutes);
 app.use("/api/conversations", conversationRoutes);
 app.use("/webhooks", webhookRoutes);
+
+app.use("/api/notifications", notifications);
+app.use("/api/disputes", disputes);
+
+// 404 Handler
+app.use((req: Request, res: Response) => {
+  res.status(404).json({ success: false, message: "Route not found" });
+});
 
 // Test Route
 app.get("/", (req: Request, res: Response) => {

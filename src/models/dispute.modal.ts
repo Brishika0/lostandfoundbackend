@@ -36,6 +36,7 @@ export interface IDispute extends Document {
     type: "image" | "document" | "screenshot";
     uploadedAt: Date;
   }>;
+  // evidence?: IImage;
   messages: Array<{
     userId: mongoose.Types.ObjectId;
     content: string;

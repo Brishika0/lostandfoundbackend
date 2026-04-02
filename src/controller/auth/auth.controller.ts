@@ -178,8 +178,16 @@ export const Register = async (
     // Find college by domain
     const college = await College.findOne({
       domain: domain,
-      isActive: true,
+      // isActive: true,
     });
+
+    if (college && !college.isActive) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "The college associated with this email is currently inactive. Please contact support for assistance.",
+      });
+    }
 
     if (!college) {
       return res.status(400).json({

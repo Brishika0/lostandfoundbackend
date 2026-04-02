@@ -34,10 +34,23 @@ export const auth = async (
     const decoded = verifyToken<{ id: string; type: string }>(token, "auth");
 
     if (!decoded) {
+      res.clearCookie("authToken", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+      });
+
+      res.clearCookie("superAdminToken", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+      });
+
       res.status(401).json({
         success: false,
         message: "Invalid or expired token",
       });
+
       return;
     }
 
