@@ -19,8 +19,10 @@ import zoneRoutes from "./routes/zone.routes";
 import conversationRoutes from "./routes/conversation.routes";
 import webhookRoutes from "./routes/webhook.routes";
 
-import notifications from "./routes/notification.routes";
-import disputes from "./routes/dispute.routes";
+import notificationsRoutes from "./routes/notification.routes";
+import disputesRoutes from "./routes/dispute.routes";
+import statsRoutes from "./routes/stats.routes";
+import rewardRoutes from "./routes/reward.routes";
 
 const app = express();
 app.use(express.json());
@@ -60,8 +62,10 @@ app.use("/api/zones", zoneRoutes);
 app.use("/api/conversations", conversationRoutes);
 app.use("/webhooks", webhookRoutes);
 
-app.use("/api/notifications", notifications);
-app.use("/api/disputes", disputes);
+app.use("/api/notifications", notificationsRoutes);
+app.use("/api/disputes", disputesRoutes);
+app.use("/api/stats", statsRoutes);
+app.use("/api/rewards", rewardRoutes);
 
 // 404 Handler
 app.use((req: Request, res: Response) => {

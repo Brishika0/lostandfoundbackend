@@ -242,7 +242,12 @@ export const emailTemplates = {
     `,
   }),
 
-  itemMatch: (name: string, itemName: string, matchScore: number) => ({
+  itemMatch: (
+    name: string,
+    itemName: string,
+    matchScore: number,
+    postId: string,
+  ) => ({
     subject: `🎯 Potential Match Found: ${itemName}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -250,7 +255,7 @@ export const emailTemplates = {
         <p>Hello ${name},</p>
         <p>We found a potential match for your item <strong>"${itemName}"</strong> with <strong>${Math.round(matchScore * 100)}%</strong> similarity.</p>
         <div style="text-align: center; margin: 30px 0;">
-          <a href="${process.env.FRONTEND_URL}/matches" 
+          <a href="${process.env.FRONTEND_URL}/post/${postId}" 
              style="background-color: #2563eb; color: white; padding: 12px 24px; 
                     text-decoration: none; border-radius: 5px; display: inline-block;">
             View Match
