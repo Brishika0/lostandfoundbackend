@@ -23,6 +23,7 @@ import notificationsRoutes from "./routes/notification.routes";
 import disputesRoutes from "./routes/dispute.routes";
 import statsRoutes from "./routes/stats.routes";
 import rewardRoutes from "./routes/reward.routes";
+import couponRoutes from "./routes/coupon.routes";
 
 const app = express();
 app.use(express.json());
@@ -66,6 +67,7 @@ app.use("/api/notifications", notificationsRoutes);
 app.use("/api/disputes", disputesRoutes);
 app.use("/api/stats", statsRoutes);
 app.use("/api/rewards", rewardRoutes);
+app.use("/api/coupons", couponRoutes);
 
 // 404 Handler
 app.use((req: Request, res: Response) => {
