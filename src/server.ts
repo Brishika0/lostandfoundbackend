@@ -26,6 +26,9 @@ import rewardRoutes from "./routes/reward.routes";
 import couponRoutes from "./routes/coupon.routes";
 
 const app = express();
+
+connectDB();
+
 app.use(express.json());
 
 // Middleware
@@ -33,7 +36,14 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      `${process.env.CORS_ORIGIN_ONE}`,
+      `${process.env.CORS_ORIGIN_TWO}`,
+      `${process.env.CORS_ORIGIN_THREE}`,
+      `${process.env.CORS_ORIGIN_FOUR}`,
+    ],
     credentials: true,
   }),
 );
@@ -45,8 +55,6 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   );
   next();
 });
-
-connectDB();
 
 // Test API Route
 app.get("/api/test", (req, res) => {
